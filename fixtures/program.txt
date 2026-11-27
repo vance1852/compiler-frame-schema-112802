@@ -1,0 +1,9 @@
+frame logger2 magic A5 5A
+version u8 in {1,2}
+flags u8
+size u16be
+trip u16be
+if version == 1: value i16le as voltage_mv
+if version == 2: value i16be as temperature_dc
+if flags & 1: extension bytes[size]
+check sum8 from version through extension

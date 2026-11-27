@@ -1,0 +1,52 @@
+{
+  "layout": {
+    "length": "extension bytes only",
+    "max_extension": 24,
+    "cache_bytes": 128,
+    "checksum": "unsigned byte sum modulo 256",
+    "magic": "a55a"
+  },
+  "streams": [
+    {
+      "device": "D8",
+      "trip": 205,
+      "blocks": [
+        "a55a02000000",
+        "00cd00fa",
+        "c9a55a0101000400cddc05a55a",
+        "1e00d1"
+      ]
+    },
+    {
+      "device": "D8",
+      "trip": 206,
+      "blocks": [
+        "a55a0301000200ce01f4",
+        "ff00c8",
+        "a55a0200000000ce00d900",
+        "a55a0200000000ce00eebe"
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "device": "D8",
+      "trip": 206,
+      "block": 2,
+      "replacement": "a55a0200000000ce00d9a9"
+    }
+  ],
+  "sources": [
+    {
+      "device": "D8",
+      "trip": 205,
+      "code": "invoice-9"
+    },
+    {
+      "device": "D8",
+      "trip": 206,
+      "code": "invoice-10"
+    }
+  ],
+  "new_layout": "version 3: value i16be as temperature_dc with extension"
+}
